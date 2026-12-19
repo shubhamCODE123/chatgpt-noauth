@@ -1,0 +1,16 @@
+api.example.com {
+	encode zstd gzip
+
+	reverse_proxy 127.0.0.1:8072 {
+		flush_interval -1
+	}
+
+	request_body {
+		max_size 8MB
+	}
+
+	timeouts {
+		write 660s
+		idle 120s
+	}
+}

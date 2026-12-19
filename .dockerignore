@@ -1,0 +1,4 @@
+.env
+chatgpt-noauth-proxy.exe
+*.log
+deploy
