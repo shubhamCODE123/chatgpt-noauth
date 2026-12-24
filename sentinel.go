@@ -16,7 +16,7 @@ const (
 	requirementsPrefix       = "gAAAAAC"
 	proofPrefix              = "gAAAAAB"
 	maxPowAttempts           = 500_000
-	defaultUserAgent         = "Mozilla/5.0 (X11; Linux x86_64; rv:141.0) Gecko/20100101 Firefox/141.0"
+	defaultUserAgent         = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:141.0) Gecko/20100101 Firefox/141.0"
 	browserDataBuild         = "prod-e0e6637ebf1dbe024371aece17ddd0057b5734fa"
 	defaultScriptSrc         = "https://chatgpt.com/cdn/assets/manifest-8b7f218b.js"
 	defaultSentinelScriptSrc = "https://chatgpt.com/sentinel/20260810913b/sdk.js"
