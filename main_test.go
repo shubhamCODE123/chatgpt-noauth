@@ -79,11 +79,13 @@ func TestAuthMiddleware(t *testing.T) {
 		t.Fatalf("bearer auth status = %d", rr.Code)
 	}
 
-	rr = httptest.NewRecorder()
-	req = httptest.NewRequest(http.MethodGet, "/health", nil)
-	withMiddleware(router).ServeHTTP(rr, req)
-	if rr.Code != http.StatusOK {
-		t.Fatalf("health should bypass auth, status = %d", rr.Code)
+	for _, path := range []string{"/", "/health", "/healthz"} {
+		rr = httptest.NewRecorder()
+		req = httptest.NewRequest(http.MethodGet, path, nil)
+		withMiddleware(router).ServeHTTP(rr, req)
+		if rr.Code != http.StatusOK {
+			t.Fatalf("%s should bypass auth, status = %d", path, rr.Code)
+		}
 	}
 }
 

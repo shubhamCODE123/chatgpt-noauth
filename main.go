@@ -387,7 +387,7 @@ func withMiddleware(next http.HandlerFunc) http.HandlerFunc {
 			w.WriteHeader(http.StatusOK)
 			return
 		}
-		if r.Method == http.MethodGet && (r.URL.Path == "/health" || r.URL.Path == "/healthz") {
+		if r.Method == http.MethodGet && (r.URL.Path == "/" || r.URL.Path == "/health" || r.URL.Path == "/healthz") {
 			next(w, r)
 			return
 		}
@@ -406,7 +406,7 @@ func router(w http.ResponseWriter, r *http.Request) {
 		handleChatCompletions(w, r)
 	case (path == "/v1/models" || path == "/models" || strings.HasPrefix(path, "/v1/models/") || strings.HasPrefix(path, "/models/")) && r.Method == http.MethodGet:
 		handleModels(w, r)
-	case (path == "/health" || path == "/healthz") && r.Method == http.MethodGet:
+	case (path == "/" || path == "/health" || path == "/healthz") && r.Method == http.MethodGet:
 		handleHealth(w, r)
 	default:
 		sendError(w, "Not Found", "invalid_request_error", "not_found", http.StatusNotFound)
